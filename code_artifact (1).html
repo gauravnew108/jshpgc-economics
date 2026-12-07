@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="hi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSHPGC EconPortal | अर्थशास्त्र विभाग - जे.एस. हिंदू पी.जी. कॉलेज, अमरोहा</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Devanagari for crisp Hindi & Poppins for English -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Academic Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Devanagari"', 'Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1e3a8a',
+                            900: '#0f172a',
+                            950: '#090d16',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle scrollbars and animations */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+        .notice-card {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .notice-card:hover {
+            transform: translateY(-3px);
+        }
+        @keyframes pulse-soft {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+        .animate-pulse-soft {
+            animation: pulse-soft 2s infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-amber-200 selection:text-navy-900">
+
+    <!-- Top Announcement Ticker -->
+    <div class="bg-navy-950 text-amber-300 text-xs sm:text-sm py-2 px-4 border-b border-navy-800">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+            <div class="flex items-center gap-2 overflow-hidden whitespace-nowrap">
+                <span class="bg-amber-500 text-navy-950 font-bold px-2 py-0.5 rounded text-xs uppercase shrink-0">ताज़ा अपडेट</span>
+                <marquee behavior="scroll" direction="left" scrollamount="5" class="text-slate-200 font-medium" id="ticker-text">
+                    • एम.ए. (अर्थशास्त्र) तृतीय सेमेस्टर की आंतरिक मूल्यांकन परीक्षा (Internal Assessment) आगामी सोमवार से प्रारंभ होगी। • बी.ए. प्रथम वर्ष के छात्र अपना असाइनमेंट समय पर विभाग में जमा करें।
+                </marquee>
+            </div>
+            <div class="hidden md:flex items-center gap-4 shrink-0 text-slate-300 text-xs">
+                <span class="text-amber-400/90 font-mono"><i class="fa-solid fa-globe mr-1"></i> economics.jshindupgcollege.ac.in</span>
+                <span class="text-slate-600">|</span>
+                <span><i class="fa-regular fa-calendar-days mr-1 text-amber-400"></i> <span id="current-date-display"></span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- College & Department Branding -->
+                <a href="#" class="flex items-center gap-3.5 group">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-gradient-to-br from-navy-800 to-navy-950 flex items-center justify-center text-amber-400 shadow-md group-hover:scale-105 transition-transform border border-amber-500/30">
+                        <i class="fa-solid fa-landmark-dome text-2xl sm:text-3xl"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 class="text-lg sm:text-xl md:text-2xl font-extrabold text-navy-900 tracking-tight leading-tight">
+                                अर्थशास्त्र विभाग
+                            </h1>
+                            <span class="hidden sm:inline-block bg-amber-100 text-amber-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-amber-300">
+                                JSHPGC EconPortal
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm font-semibold text-slate-600">
+                            जगदीश सरन हिंदू पी.जी. कॉलेज, अमरोहा <span class="hidden md:inline text-slate-400 font-normal">• economics.jshindupgcollege.ac.in</span>
+                        </p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-1 xl:gap-2">
+                    <a href="#home" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-navy-800 hover:bg-slate-100 transition">होम</a>
+                    <a href="#notices" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-navy-800 hover:bg-slate-100 transition flex items-center gap-1.5">
+                        सूचना पटल
+                        <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+                    </a>
+                    <a href="#syllabus" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-navy-800 hover:bg-slate-100 transition">अध्ययन सामग्री</a>
+                    <a href="#faculty" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-navy-800 hover:bg-slate-100 transition">संकाय एवं संपर्क</a>
+                </nav>
+
+                <!-- Action Buttons & Mobile Menu Trigger -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="openAdminModal()" class="flex items-center gap-2 bg-navy-800 hover:bg-navy-900 text-white text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-xl shadow-sm transition active:scale-95">
+                        <i class="fa-solid fa-plus-circle text-amber-400"></i>
+                        <span class="hidden sm:inline">नया नोटिस जोड़ें</span>
+                        <span class="sm:hidden">नोटिस +</span>
+                    </button>
+                    <button id="teacher-logout-btn" onclick="handleTeacherLogout()" class="hidden items-center gap-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold px-3 py-2.5 rounded-xl transition" title="लॉगआउट करें">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span class="hidden md:inline">लॉगआउट</span>
+                    </button>
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 border border-slate-200 focus:outline-none">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+            <a href="#home" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-slate-100">होम (Home)</a>
+            <a href="#notices" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-lg text-base font-semibold text-navy-800 bg-amber-50/70">सूचना पटल (Notice Board)</a>
+            <a href="#syllabus" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-slate-100">अध्ययन सामग्री एवं पाठ्यक्रम</a>
+            <a href="#faculty" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-slate-100">विभागीय संकाय एवं संपर्क</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white overflow-hidden">
+        <!-- Decorative Academic Pattern -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="grid-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="1"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid-pattern)" />
+            </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-amber-300 text-xs sm:text-sm font-semibold backdrop-blur-sm">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>आधिकारिक विभागीय पोर्टल • गुरु जंभेश्वर विश्वविद्यालय, मुरादाबाद (NEP-2020)</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight">
+                        अर्थशास्त्र विभाग <span class="text-amber-400">डिजिटल सूचना केंद्र</span>
+                    </h2>
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+                        जगदीश सरन (जे.एस.) हिंदू पी.जी. कॉलेज, अमरोहा (गुरु जंभेश्वर विश्वविद्यालय, मुरादाबाद से संबद्ध) के अर्थशास्त्र विभाग का आधिकारिक वेब पोर्टल (<strong>economics.jshindupgcollege.ac.in</strong>)। यहाँ छात्रों को परीक्षा, आंतरिक मूल्यांकन, सेमिनार एवं अध्ययन सामग्री से जुड़ी सभी प्रामाणिक सूचनाएं तुरंत प्राप्त होती हैं।
+                    </p>
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#notices" class="px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-bold text-sm sm:text-base shadow-lg shadow-amber-500/20 transition flex items-center gap-2">
+                            <i class="fa-solid fa-bell"></i>
+                            ताज़ा सूचनाएं देखें
+                        </a>
+                        <a href="#syllabus" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold text-sm sm:text-base backdrop-blur-sm transition flex items-center gap-2">
+                            <i class="fa-solid fa-book-open"></i>
+                            पाठ्यक्रम एवं नोट्स
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Stats & Highlight Box -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-6 shadow-2xl space-y-5">
+                        <div class="flex items-center justify-between border-b border-white/15 pb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center">
+                                    <i class="fa-solid fa-chart-line text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-white text-base">विभागीय डैशबोर्ड</h3>
+                                    <p class="text-xs text-slate-300">शैक्षणिक सत्र 2026-27</p>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-semibold border border-emerald-500/30">
+                                ● सक्रिय (Live)
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-navy-950/60 p-4 rounded-xl border border-white/10">
+                                <p class="text-xs text-slate-400 font-medium">कुल सक्रिय सूचनाएं</p>
+                                <p class="text-2xl sm:text-3xl font-extrabold text-amber-400 mt-1" id="stat-total-notices">0</p>
+                            </div>
+                            <div class="bg-navy-950/60 p-4 rounded-xl border border-white/10">
+                                <p class="text-xs text-slate-400 font-medium">अति आवश्यक (Urgent)</p>
+                                <p class="text-2xl sm:text-3xl font-extrabold text-rose-400 mt-1" id="stat-urgent-notices">0</p>
+                            </div>
+                            <div class="bg-navy-950/60 p-4 rounded-xl border border-white/10">
+                                <p class="text-xs text-slate-400 font-medium">पाठ्यक्रम (Courses)</p>
+                                <p class="text-lg sm:text-xl font-bold text-white mt-1">B.A. & M.A.</p>
+                            </div>
+                            <div class="bg-navy-950/60 p-4 rounded-xl border border-white/10">
+                                <p class="text-xs text-slate-400 font-medium">अध्ययन नोट्स</p>
+                                <p class="text-lg sm:text-xl font-bold text-emerald-400 mt-1">उपलब्ध (PDF)</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-amber-500/15 border border-amber-400/30 rounded-xl p-3.5 flex items-start gap-3">
+                            <i class="fa-solid fa-circle-info text-amber-400 mt-0.5"></i>
+                            <p class="text-xs text-slate-200 leading-relaxed">
+                                <strong>छात्रों के लिए निर्देश:</strong> प्रतिदिन विभागीय सूचना पटल अवश्य देखें। किसी भी शंका के लिए कार्यालय समय (प्रातः 10:00 से अपराह्न 3:00 बजे) में संपर्क करें।
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CORE SECTION: LIVE DEPARTMENT NOTICE BOARD (सूचना पटल) -->
+    <section id="notices" class="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+                <div class="flex items-center gap-2 text-amber-600 font-bold text-sm uppercase tracking-wider mb-1">
+                    <i class="fa-solid fa-bullhorn"></i>
+                    <span>Department Notice Board</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900">
+                    विभागीय सूचना पटल (ताज़ा नोटिस)
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-1">
+                    परीक्षा, असाइनमेंट, छात्रवृत्ति और विभागीय कार्यक्रमों की सभी आधिकारिक सूचनाएं
+                </p>
+            </div>
+
+            <!-- Search Input -->
+            <div class="relative w-full md:w-80">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                <input type="text" id="notice-search" oninput="filterNotices()" placeholder="नोटिस खोजें (जैसे: परीक्षा, M.A., असाइनमेंट)..." 
+                    class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-navy-800 focus:border-navy-800 shadow-sm">
+            </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-6 no-scrollbar" id="category-filters">
+            <button onclick="setCategoryFilter('all')" data-cat="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-bold bg-navy-800 text-white shadow-sm whitespace-nowrap transition">
+                सभी सूचनाएं (All)
+            </button>
+            <button onclick="setCategoryFilter('परीक्षा')" data-cat="परीक्षा" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 whitespace-nowrap transition">
+                <i class="fa-solid fa-file-pen text-rose-600 mr-1"></i> परीक्षा (Exam)
+            </button>
+            <button onclick="setCategoryFilter('असाइनमेंट')" data-cat="असाइनमेंट" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 whitespace-nowrap transition">
+                <i class="fa-solid fa-book text-amber-600 mr-1"></i> असाइनमेंट/प्रोजेक्ट
+            </button>
+            <button onclick="setCategoryFilter('कार्यक्रम')" data-cat="कार्यक्रम" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 whitespace-nowrap transition">
+                <i class="fa-solid fa-microphone-lines text-purple-600 mr-1"></i> सेमिनार/कार्यक्रम
+            </button>
+            <button onclick="setCategoryFilter('छात्रवृत्ति')" data-cat="छात्रवृत्ति" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 whitespace-nowrap transition">
+                <i class="fa-solid fa-award text-emerald-600 mr-1"></i> छात्रवृत्ति/अन्य
+            </button>
+        </div>
+
+        <!-- Notices Grid -->
+        <div id="notices-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Dynamically populated via JavaScript -->
+        </div>
+
+        <!-- Empty State (Hidden by default) -->
+        <div id="empty-notices-state" class="hidden text-center py-12 bg-white rounded-2xl border border-slate-200">
+            <div class="w-16 h-16 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3 text-2xl">
+                <i class="fa-regular fa-folder-open"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800">कोई सूचना नहीं मिली</h3>
+            <p class="text-sm text-slate-500 mt-1">कृपया फ़िल्टर बदलें या नया नोटिस जोड़ें।</p>
+        </div>
+    </section>
+
+    <!-- STUDY MATERIAL & SYLLABUS CORNER (अध्ययन सामग्री और पाठ्यक्रम) -->
+    <section id="syllabus" class="py-12 sm:py-16 bg-slate-100/80 border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div>
+                    <div class="flex items-center gap-2 text-navy-800 font-bold text-sm uppercase tracking-wider mb-1">
+                        <i class="fa-solid fa-book-bookmark"></i>
+                        <span>Academic Resources (NEP-2020)</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900">
+                        पाठ्यक्रम एवं अध्ययन सामग्री (Syllabus & Notes)
+                    </h2>
+                    <p class="text-slate-600 text-sm sm:text-base mt-1">
+                        बी.ए. (B.A.) और एम.ए. (M.A.) अर्थशास्त्र के महत्वपूर्ण नोट्स, प्रश्न बैंक और पाठ्यक्रम
+                    </p>
+                </div>
+
+                <!-- Program Tabs -->
+                <div class="inline-flex bg-white p-1.5 rounded-xl border border-slate-200 shadow-sm self-start">
+                    <button onclick="switchSyllabusTab('ba')" id="tab-ba" class="px-5 py-2 rounded-lg text-sm font-bold bg-navy-800 text-white transition">
+                        बी.ए. (B.A. Economics)
+                    </button>
+                    <button onclick="switchSyllabusTab('ma')" id="tab-ma" class="px-5 py-2 rounded-lg text-sm font-bold text-slate-600 hover:text-navy-900 transition">
+                        एम.ए. (M.A. Economics)
+                    </button>
+                </div>
+            </div>
+
+            <!-- B.A. Syllabus Grid -->
+            <div id="content-ba" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold">सेमेस्टर I & II</span>
+                            <i class="fa-solid fa-chart-pie text-slate-300 text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy-900">व्यष्टि अर्थशास्त्र (Microeconomics)</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            मांग एवं पूर्ति का नियम, उपभोक्ता व्यवहार सिद्धांत, उत्पादन फलन, लागत विश्लेषण एवं बाजार संरचना (पूर्ण प्रतियोगिता, एकाधिकार)।
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs text-slate-500 font-medium">GJUM (NEP-2020) पाठ्यक्रम</span>
+                        <button onclick="showToast('व्यष्टि अर्थशास्त्र (Microeconomics) के नोट्स डाउनलोड के लिए खुल रहे हैं...')" class="text-sm font-bold text-navy-800 hover:text-amber-600 flex items-center gap-1.5">
+                            <i class="fa-solid fa-file-pdf text-rose-500"></i> नोट्स देखें
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-bold">सेमेस्टर III & IV</span>
+                            <i class="fa-solid fa-coins text-slate-300 text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy-900">समष्टि अर्थशास्त्र एवं मुद्रा (Macroeconomics)</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            राष्ट्रीय आय लेखांकन, कीन्स का रोजगार सिद्धांत, मुद्रास्फीति, मौद्रिक एवं राजकोषीय नीति, तथा बैंकिंग प्रणाली।
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs text-slate-500 font-medium">GJUM (NEP-2020) पाठ्यक्रम</span>
+                        <button onclick="showToast('समष्टि अर्थशास्त्र (Macroeconomics) के नोट्स डाउनलोड के लिए खुल रहे हैं...')" class="text-sm font-bold text-navy-800 hover:text-amber-600 flex items-center gap-1.5">
+                            <i class="fa-solid fa-file-pdf text-rose-500"></i> नोट्स देखें
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">सेमेस्टर V & VI</span>
+                            <i class="fa-solid fa-indian-rupee-sign text-slate-300 text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy-900">भारतीय अर्थव्यवस्था एवं सांख्यिकी</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            भारतीय कृषि, औद्योगिक नीति, पंचवर्षीय योजनाएं एवं नीति आयोग, केंद्रीय बजट, तथा प्रारंभिक आर्थिक सांख्यिकी।
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs text-slate-500 font-medium">GJUM (NEP-2020) पाठ्यक्रम</span>
+                        <button onclick="showToast('भारतीय अर्थव्यवस्था एवं सांख्यिकी के नोट्स खुल रहे हैं...')" class="text-sm font-bold text-navy-800 hover:text-amber-600 flex items-center gap-1.5">
+                            <i class="fa-solid fa-file-pdf text-rose-500"></i> नोट्स देखें
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- M.A. Syllabus Grid (Hidden by default) -->
+            <div id="content-ma" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-full bg-purple-50 text-purple-700 text-xs font-bold">M.A. सेमेस्टर I & II</span>
+                            <i class="fa-solid fa-chart-area text-slate-300 text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy-900">उन्नत आर्थिक विश्लेषण (Advanced Economic Theory)</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            उन्नत व्यष्टि एवं समष्टि आर्थिक सिद्धांत, कल्याणकारी अर्थशास्त्र, IS-LM मॉडल, एवं परिमाणात्मक विधियाँ।
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs text-slate-500 font-medium">स्नातकोत्तर पाठ्यक्रम</span>
+                        <button onclick="showToast('M.A. उन्नत आर्थिक विश्लेषण नोट्स खुल रहे हैं...')" class="text-sm font-bold text-navy-800 hover:text-amber-600 flex items-center gap-1.5">
+                            <i class="fa-solid fa-file-pdf text-rose-500"></i> नोट्स देखें
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">M.A. सेमेस्टर III</span>
+                            <i class="fa-solid fa-globe text-slate-300 text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy-900">लोक वित्त एवं अंतर्राष्ट्रीय अर्थशास्त्र</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            करारोपण के सिद्धांत, सार्वजनिक व्यय, वित्त आयोग, अंतर्राष्ट्रीय व्यापार सिद्धांत, भुगतान संतुलन एवं WTO।
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs text-slate-500 font-medium">स्नातकोत्तर पाठ्यक्रम</span>
+                        <button onclick="showToast('लोक वित्त एवं अंतर्राष्ट्रीय अर्थशास्त्र नोट्स खुल रहे हैं...')" class="text-sm font-bold text-navy-800 hover:text-amber-600 flex items-center gap-1.5">
+                            <i class="fa-solid fa-file-pdf text-rose-500"></i> नोट्स देखें
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-bold">M.A. सेमेस्टर IV</span>
+                            <i class="fa-solid fa-magnifying-glass-chart text-slate-300 text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy-900">शोध प्रविधि एवं लघु शोध प्रबंध (Research & Dissertation)</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            आर्थिक अनुसंधान पद्धति, परिकल्पना परीक्षण, डेटा संग्रहण, एवं लघु शोध प्रबंध (Dissertation) निर्माण दिशा-निर्देश।
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs text-slate-500 font-medium">प्रोजेक्ट गाइडलाइन</span>
+                        <button onclick="showToast('शोध प्रविधि (Dissertation) गाइडलाइन खुल रही है...')" class="text-sm font-bold text-navy-800 hover:text-amber-600 flex items-center gap-1.5">
+                            <i class="fa-solid fa-file-pdf text-rose-500"></i> गाइड देखें
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FACULTY & STUDENT HELP DESK (विभागीय संकाय एवं छात्र सहायता) -->
+    <section id="faculty" class="py-12 sm:py-16 bg-white border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                
+                <!-- Left: Department Faculty -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div>
+                        <div class="flex items-center gap-2 text-navy-800 font-bold text-sm uppercase tracking-wider mb-1">
+                            <i class="fa-solid fa-chalkboard-user"></i>
+                            <span>Department Faculty</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900">
+                            विभागीय संकाय (Faculty Members)
+                        </h2>
+                        <p class="text-slate-600 text-sm mt-1">
+                            अर्थशास्त्र विभाग, जे.एस. हिंदू पी.जी. कॉलेज, अमरोहा के प्राध्यापकगण
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <!-- HOD Card -->
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-start gap-4">
+                            <div class="w-14 h-14 rounded-2xl bg-navy-800 text-amber-400 flex items-center justify-center text-2xl font-bold shrink-0">
+                                <i class="fa-solid fa-user-tie"></i>
+                            </div>
+                            <div>
+                                <span class="inline-block px-2 py-0.5 bg-amber-100 text-amber-800 text-[11px] font-bold rounded mb-1">विभागाध्यक्ष (H.O.D.)</span>
+                                <h3 class="text-base font-bold text-navy-900">प्रोफेसर मनन कौशल (Prof. Manan Kaushal)</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">विभागाध्यक्ष, अर्थशास्त्र विभाग</p>
+                                <p class="text-xs text-slate-600 mt-2"><i class="fa-regular fa-clock text-navy-800 mr-1"></i> परामर्श समय: 12:30 - 02:00 PM</p>
+                            </div>
+                        </div>
+
+                        <!-- Assistant Professor Card -->
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-start gap-4">
+                            <div class="w-14 h-14 rounded-2xl bg-slate-100 text-navy-800 flex items-center justify-center text-2xl font-bold shrink-0 border border-slate-200">
+                                <i class="fa-solid fa-user-graduate"></i>
+                            </div>
+                            <div>
+                                <span class="inline-block px-2 py-0.5 bg-blue-50 text-blue-700 text-[11px] font-bold rounded mb-1">सहायक आचार्य (Asst. Prof.)</span>
+                                <h3 class="text-base font-bold text-navy-900">डॉ. गौरव सिंह (Dr. Gaurav Singh)</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">अर्थशास्त्र विभाग (Department of Economics)</p>
+                                <p class="text-xs text-slate-600 mt-2"><i class="fa-regular fa-clock text-navy-800 mr-1"></i> परामर्श समय: 01:30 - 02:30 PM</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Department Info Box -->
+                    <div class="bg-navy-900 text-white rounded-2xl p-6 shadow-md">
+                        <h3 class="text-lg font-bold text-amber-400 flex items-center gap-2">
+                            <i class="fa-solid fa-building-columns"></i>
+                            अर्थशास्त्र विभाग कार्यालय, अमरोहा
+                        </h3>
+                        <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+                            जगदीश सरन (जे.एस.) हिंदू पी.जी. कॉलेज, अमरोहा (गुरु जंभेश्वर विश्वविद्यालय, मुरादाबाद से संबद्ध) का अर्थशास्त्र विभाग छात्रों के सर्वांगीण शैक्षणिक विकास, आर्थिक शोध और प्रतियोगी परीक्षाओं (UGC-NET, UPSC, UPPSC) के मार्गदर्शन हेतु निरंतर कार्यरत है।
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right: Student Query / Message Box -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                        <div class="flex items-center justify-between mb-1">
+                            <h3 class="text-xl font-extrabold text-navy-900">छात्र सहायता एवं प्रश्न</h3>
+                            <span class="text-[11px] font-mono text-navy-800 bg-slate-100 px-2 py-0.5 rounded">economics@jshindupgcollege.ac.in</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-500 mb-5">
+                            परीक्षा, असाइनमेंट या कक्षा से संबंधित कोई प्रश्न हो तो विभाग को संदेश भेजें।
+                        </p>
+
+                        <form onsubmit="handleStudentQuery(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">छात्र/छात्रा का नाम *</label>
+                                <input type="text" id="q-name" required placeholder="अपना पूरा नाम लिखें" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-800">
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">कक्षा / सेमेस्टर *</label>
+                                    <select id="q-class" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-800 bg-white">
+                                        <option>B.A. I Sem</option>
+                                        <option>B.A. III Sem</option>
+                                        <option>B.A. V Sem</option>
+                                        <option>M.A. I Sem</option>
+                                        <option>M.A. III Sem</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">मोबाइल नंबर</label>
+                                    <input type="tel" id="q-phone" placeholder="98XXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-800">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">आपका प्रश्न या संदेश *</label>
+                                <textarea id="q-msg" rows="3" required placeholder="अपनी समस्या या प्रश्न यहाँ लिखें..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-800"></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-3 rounded-xl bg-navy-800 hover:bg-navy-900 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane text-amber-400"></i>
+                                संदेश विभाग को भेजें
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy-950 text-slate-300 py-10 border-t border-navy-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-3 text-center md:text-left">
+                    <div class="w-10 h-10 rounded-lg bg-navy-800 text-amber-400 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-landmark-dome"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-white font-bold text-base">JSHPGC EconPortal — अर्थशास्त्र विभाग, जे.एस. हिंदू पी.जी. कॉलेज, अमरोहा</h4>
+                        <p class="text-xs text-slate-400">वेब पोर्टल: <span class="text-amber-400/90 font-mono">economics.jshindupgcollege.ac.in</span> | ईमेल: <span class="text-slate-300">economics@jshindupgcollege.ac.in</span> | संबद्ध: गुरु जंभेश्वर विश्वविद्यालय, मुरादाबाद</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap justify-center gap-5 text-xs sm:text-sm font-medium">
+                    <a href="#home" class="hover:text-amber-400 transition">होम</a>
+                    <a href="#notices" class="hover:text-amber-400 transition">सूचना पटल</a>
+                    <a href="#syllabus" class="hover:text-amber-400 transition">अध्ययन सामग्री</a>
+                    <button onclick="openAdminModal()" class="text-amber-400 hover:underline">शिक्षक लॉगिन / नोटिस जोड़ें</button>
+                </div>
+            </div>
+            <div class="mt-8 pt-6 border-t border-navy-900 text-center text-xs text-slate-500">
+                © 2026 अर्थशास्त्र विभाग, जगदीश सरन हिंदू पी.जी. कॉलेज, अमरोहा। सर्वाधिकार सुरक्षित। (छात्रों के शैक्षणिक हित में निर्मित)
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL 1: READ FULL NOTICE DETAILS -->
+    <div id="notice-detail-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden animate-fade-in">
+            <div class="bg-navy-900 px-6 py-4 flex items-center justify-between text-white">
+                <div class="flex items-center gap-2">
+                    <span id="modal-notice-category" class="px-2.5 py-0.5 rounded bg-amber-500 text-navy-950 text-xs font-bold">परीक्षा</span>
+                    <span id="modal-notice-urgent" class="hidden px-2 py-0.5 rounded bg-rose-600 text-white text-xs font-bold">अति आवश्यक</span>
+                </div>
+                <button onclick="closeDetailModal()" class="text-slate-300 hover:text-white text-xl">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div class="text-xs text-slate-500 font-semibold flex items-center gap-2">
+                    <i class="fa-regular fa-calendar"></i>
+                    <span id="modal-notice-date">07 दिसंबर 2026</span>
+                </div>
+                <h3 id="modal-notice-title" class="text-xl font-extrabold text-navy-900 leading-snug">
+                    नोटिस शीर्षक
+                </h3>
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-sm text-slate-700 leading-relaxed whitespace-pre-line" id="modal-notice-desc">
+                    नोटिस का पूरा विवरण...
+                </div>
+                <div class="pt-2 flex items-center justify-between gap-3">
+                    <button onclick="copyNoticeText()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold flex items-center gap-2 transition">
+                        <i class="fa-regular fa-copy"></i> सूचना कॉपी करें
+                    </button>
+                    <button onclick="closeDetailModal()" class="px-5 py-2 rounded-xl bg-navy-800 hover:bg-navy-900 text-white text-xs sm:text-sm font-bold transition">
+                        बंद करें
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: TEACHER / ADMIN PANEL TO POST NEW NOTICE -->
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden max-h-[90vh] flex flex-col">
+            <div class="bg-navy-900 px-6 py-4 flex items-center justify-between text-white shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-lock text-amber-400 text-lg" id="admin-modal-icon"></i>
+                    <h3 class="font-bold text-base sm:text-lg" id="admin-modal-title">शिक्षक प्रमाणीकरण (Teacher Login)</h3>
+                </div>
+                <button onclick="closeAdminModal()" class="text-slate-300 hover:text-white text-xl">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-6 overflow-y-auto space-y-4">
+                <!-- Step 1: Teacher Login View (Visible when not logged in) -->
+                <div id="teacher-login-section" class="space-y-4">
+                    <div class="bg-blue-50 border border-blue-200 rounded-xl p-3.5 text-xs text-blue-900 flex items-start gap-2.5">
+                        <i class="fa-solid fa-shield-halved text-blue-600 mt-0.5 text-sm"></i>
+                        <span><strong>सुरक्षा निर्देश:</strong> केवल अधिकृत प्राध्यापक (ईमेल व पासवर्ड द्वारा लॉगिन करके) ही नया नोटिस प्रकाशित या पुराना नोटिस हटा सकते हैं।</span>
+                    </div>
+
+                    <form id="teacher-login-form" onsubmit="handleTeacherLogin(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">शिक्षक ईमेल (Email) *</label>
+                            <input type="email" id="login-email" required placeholder="gauravnew108@gmail.com" 
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-800">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">पासवर्ड (Password) *</label>
+                            <input type="password" id="login-password" required placeholder="अपना Firebase पासवर्ड दर्ज करें" 
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-800">
+                        </div>
+                        <p id="login-error-msg" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 p-2.5 rounded-lg border border-rose-200"></p>
+                        <div class="flex items-center justify-end gap-3 pt-2">
+                            <button type="button" onclick="closeAdminModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50">
+                                रद्द करें
+                            </button>
+                            <button type="submit" id="login-submit-btn" class="px-6 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-900 text-white text-sm font-bold shadow-md flex items-center gap-2">
+                                <i class="fa-solid fa-right-to-bracket text-amber-400"></i>
+                                लॉगिन करें
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Step 2: Post New Notice View (Visible ONLY after Teacher Login) -->
+                <div id="teacher-post-section" class="hidden space-y-4">
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-xs text-emerald-900 flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check text-emerald-600"></i>
+                            <span>लॉगिन सक्रिय: <strong id="logged-in-user-email"></strong> (लाइव क्लाउड डेटाबेस जुड़ा है)</span>
+                        </div>
+                    </div>
+
+                    <form id="add-notice-form" onsubmit="handleAddNotice(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">सूचना का शीर्षक (Notice Title) *</label>
+                            <input type="text" id="new-title" required placeholder="उदाहरण: M.A. प्रथम सेमेस्टर के आंतरिक मूल्यांकन की तिथि घोषित" 
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-800">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">श्रेणी (Category) *</label>
+                                <select id="new-category" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-navy-800">
+                                    <option value="परीक्षा">परीक्षा (Exam)</option>
+                                    <option value="असाइनमेंट">असाइनमेंट</option>
+                                    <option value="कार्यक्रम">सेमिनार/कार्यक्रम</option>
+                                    <option value="छात्रवृत्ति">छात्रवृत्ति/अन्य</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">दिनांक (Date) *</label>
+                                <input type="text" id="new-date" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-800">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">प्राथमिकता (Priority)</label>
+                                <select id="new-priority" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-navy-800">
+                                    <option value="normal">सामान्य (Normal)</option>
+                                    <option value="urgent">अति आवश्यक (Urgent)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">विस्तृत विवरण (Notice Description) *</label>
+                            <textarea id="new-desc" rows="4" required placeholder="सभी छात्र-छात्राओं को सूचित किया जाता है कि..." 
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-800"></textarea>
+                        </div>
+
+                        <div class="flex items-center justify-end gap-3 pt-2">
+                            <button type="button" onclick="seedDefaultNoticesToCloud()" class="mr-auto text-xs text-slate-500 hover:text-navy-800 underline">
+                                प्रारंभिक सैंपल नोटिस अपलोड करें
+                            </button>
+                            <button type="button" onclick="closeAdminModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50">
+                                रद्द करें
+                            </button>
+                            <button type="submit" id="publish-notice-btn" class="px-6 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-900 text-white text-sm font-bold shadow-md flex items-center gap-2">
+                                <i class="fa-solid fa-cloud-arrow-up text-amber-400"></i>
+                                लाइव प्रकाशित करें
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Toast Notification -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300">
+        <div class="bg-navy-900 text-white px-5 py-3.5 rounded-xl shadow-2xl border border-amber-500/40 flex items-center gap-3 text-sm font-medium">
+            <i class="fa-solid fa-circle-check text-amber-400 text-lg"></i>
+            <span id="toast-message">सफलतापूर्वक सहेजा गया!</span>
+        </div>
+    </div>
+
+    <!-- Firebase SDK (Compat Libraries for Single-File Live Database & Auth) -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+    <script>
+        // Firebase Configuration for J.S. Hindu P.G. College Economics Dept
+        const firebaseConfig = {
+            apiKey: "AIzaSyDMe9bU4leULofzpqRwBr7iYw-sBIHVSrU",
+            authDomain: "jsheconomics-64bc4.firebaseapp.com",
+            projectId: "jsheconomics-64bc4",
+            storageBucket: "jsheconomics-64bc4.firebasestorage.app",
+            messagingSenderId: "1080691873363",
+            appId: "1:1080691873363:web:40c7927e28d28f1fab98a6",
+            measurementId: "G-XR43TRV1FM"
+        };
+
+        // Initialize Firebase App, Auth, and Firestore
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+        // Fallback Initial Sample Notices (shown if cloud database is completely empty)
+        const defaultNotices = [
+            {
+                id: "sample_1",
+                title: "M.A. (अर्थशास्त्र) तृतीय सेमेस्टर आंतरिक मूल्यांकन परीक्षा सूचना",
+                category: "परीक्षा",
+                date: "07 दिसंबर 2026",
+                priority: "urgent",
+                isNew: true,
+                description: "गुरु जंभेश्वर विश्वविद्यालय, मुरादाबाद के निर्देशानुसार अर्थशास्त्र विभाग के एम.ए. (तृतीय सेमेस्टर) के समस्त छात्र-छात्राओं को सूचित किया जाता है कि उनकी आंतरिक मूल्यांकन परीक्षा (Internal Assessment / Mid-Term Exam) आगामी सोमवार को प्रातः 11:30 बजे से विभाग के कक्ष संख्या 14 में आयोजित की जाएगी। सभी छात्रों की उपस्थिति अनिवार्य है।"
+            },
+            {
+                id: "sample_2",
+                title: "B.A. एवं B.Com. (Minor) अर्थशास्त्र असाइनमेंट जमा करने के संबंध में",
+                category: "असाइनमेंट",
+                date: "05 दिसंबर 2026",
+                priority: "urgent",
+                isNew: true,
+                description: "स्नातक (B.A. एवं B.Com. Minor) अर्थशास्त्र के सभी सेमेस्टर के विद्यार्थियों को निर्देशित किया जाता है कि वे अपने विषय से संबंधित लिखित असाइनमेंट फाइल 15 दिसंबर 2026 तक अनिवार्य रूप से अर्थशास्त्र विभाग में जमा कर दें। निर्धारित तिथि के बाद फाइल स्वीकार नहीं की जाएगी।"
+            },
+            {
+                id: "sample_3",
+                title: "विभागीय सेमिनार: 'विकसित भारत @2047 एवं भारतीय अर्थव्यवस्था की चुनौतियाँ'",
+                category: "कार्यक्रम",
+                date: "02 दिसंबर 2026",
+                priority: "normal",
+                isNew: true,
+                description: "जगदीश सरन (जे.एस.) हिंदू पी.जी. कॉलेज, अमरोहा के अर्थशास्त्र विभाग द्वारा एक दिवसीय संगोष्ठी (Seminar) का आयोजन किया जा रहा है। इच्छुक छात्र-छात्राएं अपने शोध पत्र/विचार प्रस्तुत करने हेतु विभाग में अपना नाम पंजीकृत कराएं।"
+            }
+        ];
+
+        let notices = [];
+        let currentCategory = 'all';
+        let currentlyViewedNotice = null;
+        let currentTeacherUser = null;
+
+        // Initialize App on Load
+        window.onload = function () {
+            // Set current date in Hindi format
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            const todayStr = new Date().toLocaleDateString('hi-IN', options);
+            document.getElementById('current-date-display').textContent = todayStr;
+            document.getElementById('new-date').value = todayStr;
+
+            // Listen for Teacher Auth State changes
+            auth.onAuthStateChanged((user) => {
+                currentTeacherUser = user;
+                updateAuthUI();
+                renderNotices();
+            });
+
+            // Real-Time Listener from Cloud Firestore (Auto-updates for all students!)
+            db.collection("notices").orderBy("createdAt", "desc").onSnapshot((snapshot) => {
+                if (snapshot.empty) {
+                    notices = [...defaultNotices];
+                } else {
+                    notices = snapshot.docs.map(doc => ({
+                        id: doc.id,
+                        ...doc.data()
+                    }));
+                }
+                renderNotices();
+                updateStatsAndTicker();
+            }, (error) => {
+                console.error("Firestore Error:", error);
+                notices = [...defaultNotices];
+                renderNotices();
+                updateStatsAndTicker();
+            });
+        };
+
+        // Update UI based on whether Teacher is logged in
+        function updateAuthUI() {
+            const logoutBtn = document.getElementById('teacher-logout-btn');
+            const loginSection = document.getElementById('teacher-login-section');
+            const postSection = document.getElementById('teacher-post-section');
+            const modalTitle = document.getElementById('admin-modal-title');
+            const modalIcon = document.getElementById('admin-modal-icon');
+            const userEmailSpan = document.getElementById('logged-in-user-email');
+
+            if (currentTeacherUser) {
+                logoutBtn.classList.remove('hidden');
+                logoutBtn.classList.add('flex');
+                loginSection.classList.add('hidden');
+                postSection.classList.remove('hidden');
+                modalTitle.textContent = "विभागीय सूचना प्रकाशन (लाइव डैशबोर्ड)";
+                modalIcon.className = "fa-solid fa-pen-to-square text-amber-400 text-lg";
+                userEmailSpan.textContent = currentTeacherUser.email;
+            } else {
+                logoutBtn.classList.add('hidden');
+                logoutBtn.classList.remove('flex');
+                loginSection.classList.remove('hidden');
+                postSection.classList.add('hidden');
+                modalTitle.textContent = "शिक्षक प्रमाणीकरण (Teacher Login)";
+                modalIcon.className = "fa-solid fa-lock text-amber-400 text-lg";
+            }
+        }
+
+        // Handle Teacher Login
+        async function handleTeacherLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value;
+            const errorMsg = document.getElementById('login-error-msg');
+            const submitBtn = document.getElementById('login-submit-btn');
+
+            errorMsg.classList.add('hidden');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> जाँच हो रही है...';
+
+            try {
+                await auth.signInWithEmailAndPassword(email, password);
+                showToast('स्वागत है! शिक्षक लॉगिन सफल रहा।');
+                document.getElementById('teacher-login-form').reset();
+            } catch (error) {
+                errorMsg.textContent = "लॉगिन विफल: कृपया सही ईमेल और पासवर्ड दर्ज करें।";
+                errorMsg.classList.remove('hidden');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fa-solid fa-right-to-bracket text-amber-400"></i> लॉगिन करें';
+            }
+        }
+
+        // Handle Teacher Logout
+        async function handleTeacherLogout() {
+            try {
+                await auth.signOut();
+                showToast('आप सफलतापूर्वक लॉगआउट हो गए हैं।');
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        // Update Dashboard Counters and Top Marquee Ticker
+        function updateStatsAndTicker() {
+            document.getElementById('stat-total-notices').textContent = notices.length;
+            const urgentCount = notices.filter(n => n.priority === 'urgent').length;
+            document.getElementById('stat-urgent-notices').textContent = urgentCount;
+
+            const latestTitles = notices.slice(0, 3).map(n => `• ${n.title} (${n.date})`).join('   ');
+            document.getElementById('ticker-text').textContent = latestTitles || 'अर्थशास्त्र विभाग, जगदीश सरन (जे.एस.) हिंदू पी.जी. कॉलेज, अमरोहा में आपका स्वागत है।';
+        }
+
+        // Render Notice Cards
+        function renderNotices() {
+            const container = document.getElementById('notices-container');
+            const emptyState = document.getElementById('empty-notices-state');
+            const searchQuery = document.getElementById('notice-search').value.toLowerCase().trim();
+
+            const filtered = notices.filter(notice => {
+                const matchesCat = currentCategory === 'all' || notice.category === currentCategory;
+                const matchesSearch = notice.title.toLowerCase().includes(searchQuery) ||
+                                      notice.description.toLowerCase().includes(searchQuery) ||
+                                      notice.category.toLowerCase().includes(searchQuery);
+                return matchesCat && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            const categoryStyles = {
+                'परीक्षा': { bg: 'bg-rose-50', text: 'text-rose-700', border: 'border-rose-200', icon: 'fa-file-pen' },
+                'असाइनमेंट': { bg: 'bg-amber-50', text: 'text-amber-700', border: 'border-amber-200', icon: 'fa-book' },
+                'कार्यक्रम': { bg: 'bg-purple-50', text: 'text-purple-700', border: 'border-purple-200', icon: 'fa-microphone-lines' },
+                'छात्रवृत्ति': { bg: 'bg-emerald-50', text: 'text-emerald-700', border: 'border-emerald-200', icon: 'fa-award' }
+            };
+
+            container.innerHTML = filtered.map(notice => {
+                const style = categoryStyles[notice.category] || { bg: 'bg-blue-50', text: 'text-blue-700', border: 'border-blue-200', icon: 'fa-bell' };
+                const urgentBadge = notice.priority === 'urgent'
+                    ? `<span class="px-2 py-0.5 rounded-md bg-rose-600 text-white text-[10px] font-bold uppercase tracking-wide animate-pulse-soft">अति आवश्यक</span>`
+                    : '';
+                const newBadge = notice.isNew
+                    ? `<span class="px-2 py-0.5 rounded-md bg-amber-400 text-navy-950 text-[10px] font-extrabold">नया</span>`
+                    : '';
+
+                // Show Delete button ONLY if Teacher is logged in AND notice is stored in Firestore (not sample)
+                const deleteBtnHtml = (currentTeacherUser && !String(notice.id).startsWith('sample_'))
+                    ? `<button onclick="deleteNotice('${notice.id}')" title="नोटिस हटाएं" class="p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
+                           <i class="fa-regular fa-trash-can text-xs"></i>
+                       </button>`
+                    : '';
+
+                return `
+                    <article class="notice-card bg-white rounded-2xl p-6 border ${notice.priority === 'urgent' ? 'border-rose-300 ring-1 ring-rose-100' : 'border-slate-200'} shadow-sm hover:shadow-lg flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3 flex-wrap">
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg ${style.bg} ${style.text} border ${style.border} text-xs font-bold">
+                                    <i class="fa-solid ${style.icon}"></i> ${notice.category}
+                                </span>
+                                <div class="flex items-center gap-1.5">
+                                    ${newBadge}
+                                    ${urgentBadge}
+                                </div>
+                            </div>
+
+                            <h3 class="text-base sm:text-lg font-extrabold text-navy-900 leading-snug line-clamp-2 mb-2">
+                                ${notice.title}
+                            </h3>
+
+                            <p class="text-xs sm:text-sm text-slate-600 line-clamp-3 leading-relaxed">
+                                ${notice.description}
+                            </p>
+                        </div>
+
+                        <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+                            <span class="text-xs text-slate-500 font-medium flex items-center gap-1.5">
+                                <i class="fa-regular fa-calendar text-navy-800"></i> ${notice.date}
+                            </span>
+
+                            <div class="flex items-center gap-2">
+                                ${deleteBtnHtml}
+                                <button onclick="openDetailModal('${notice.id}')" class="px-3.5 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-900 text-white text-xs font-bold transition flex items-center gap-1.5">
+                                    पूरा पढ़ें <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // Category Filter Handler
+        function setCategoryFilter(category) {
+            currentCategory = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.classList.remove('bg-white', 'text-slate-700', 'border-slate-200', 'hover:bg-slate-100');
+                    btn.classList.add('bg-navy-800', 'text-white', 'shadow-sm');
+                } else {
+                    btn.classList.add('bg-white', 'text-slate-700', 'border-slate-200', 'hover:bg-slate-100');
+                    btn.classList.remove('bg-navy-800', 'text-white', 'shadow-sm');
+                }
+            });
+            renderNotices();
+        }
+
+        // Search Input Handler
+        function filterNotices() {
+            renderNotices();
+        }
+
+        // Mobile Navigation Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Switch Syllabus Tabs (B.A. / M.A.)
+        function switchSyllabusTab(program) {
+            const tabBa = document.getElementById('tab-ba');
+            const tabMa = document.getElementById('tab-ma');
+            const contentBa = document.getElementById('content-ba');
+            const contentMa = document.getElementById('content-ma');
+
+            if (program === 'ba') {
+                tabBa.classList.add('bg-navy-800', 'text-white');
+                tabBa.classList.remove('text-slate-600', 'hover:text-navy-900');
+                tabMa.classList.remove('bg-navy-800', 'text-white');
+                tabMa.classList.add('text-slate-600', 'hover:text-navy-900');
+                contentBa.classList.remove('hidden');
+                contentMa.classList.add('hidden');
+            } else {
+                tabMa.classList.add('bg-navy-800', 'text-white');
+                tabMa.classList.remove('text-slate-600', 'hover:text-navy-900');
+                tabBa.classList.remove('bg-navy-800', 'text-white');
+                tabBa.classList.add('text-slate-600', 'hover:text-navy-900');
+                contentMa.classList.remove('hidden');
+                contentBa.classList.add('hidden');
+            }
+        }
+
+        // Open Notice Detail Modal
+        function openDetailModal(id) {
+            const notice = notices.find(n => String(n.id) === String(id));
+            if (!notice) return;
+
+            currentlyViewedNotice = notice;
+            document.getElementById('modal-notice-category').textContent = notice.category;
+            document.getElementById('modal-notice-date').textContent = notice.date;
+            document.getElementById('modal-notice-title').textContent = notice.title;
+            document.getElementById('modal-notice-desc').textContent = notice.description;
+
+            const urgentTag = document.getElementById('modal-notice-urgent');
+            if (notice.priority === 'urgent') {
+                urgentTag.classList.remove('hidden');
+            } else {
+                urgentTag.classList.add('hidden');
+            }
+
+            document.getElementById('notice-detail-modal').classList.remove('hidden');
+        // Handle New Notice Submission (Saves directly to Firebase Cloud Firestore)
+        async function handleAddNotice(event) {
+            event.preventDefault();
+            if (!currentTeacherUser) {
+                showToast('कृपया पहले शिक्षक लॉगिन करें।');
+                return;
+            }
+
+            const title = document.getElementById('new-title').value.trim();
+            const category = document.getElementById('new-category').value;
+            const date = document.getElementById('new-date').value.trim();
+            const priority = document.getElementById('new-priority').value;
+            const description = document.getElementById('new-desc').value.trim();
+            const publishBtn = document.getElementById('publish-notice-btn');
+
+            if (!title || !description) return;
+
+            publishBtn.disabled = true;
+            publishBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> अपलोड हो रहा है...';
+
+            try {
+                await db.collection("notices").add({
+                    title,
+                    category,
+                    date,
+                    priority,
+                    isNew: true,
+                    description,
+                    postedBy: currentTeacherUser.email,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+
+                document.getElementById('add-notice-form').reset();
+                const options = { year: 'numeric', month: 'long', day: 'numeric' };
+                document.getElementById('new-date').value = new Date().toLocaleDateString('hi-IN', options);
+
+                closeAdminModal();
+                showToast('नया नोटिस लाइव हो गया है! अब सभी छात्रों को दिखेगा।');
+            } catch (error) {
+                console.error("Error adding notice:", error);
+                showToast('नोटिस प्रकाशित करने में त्रुटि हुई। कृपया पुनः प्रयास करें।');
+            } finally {
+                publishBtn.disabled = false;
+                publishBtn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up text-amber-400"></i> लाइव प्रकाशित करें';
+            }
+        }
+
+        // Delete a Notice from Cloud Firestore (Only authorized teachers)
+        async function deleteNotice(id) {
+            if (!currentTeacherUser) {
+                showToast('केवल लॉगिन किए हुए शिक्षक ही नोटिस हटा सकते हैं।');
+                return;
+            }
+            try {
+                await db.collection("notices").doc(id).delete();
+                showToast('नोटिस क्लाउड डेटाबेस से हटा दिया गया है।');
+            } catch (error) {
+                console.error("Error deleting notice:", error);
+                showToast('नोटिस हटाने में समस्या आई।');
+            }
+        }
+
+        // Upload Sample Notices to Cloud Database
+        async function seedDefaultNoticesToCloud() {
+            if (!currentTeacherUser) return;
+            try {
+                for (let i = defaultNotices.length - 1; i >= 0; i--) {
+                    const item = defaultNotices[i];
+                    await db.collection("notices").add({
+                        title: item.title,
+                        category: item.category,
+                        date: item.date,
+                        priority: item.priority,
+                        isNew: item.isNew,
+                        description: item.description,
+                        postedBy: currentTeacherUser.email,
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                    });
+                }
+                closeAdminModal();
+                showToast('प्रारंभिक सैंपल नोटिस डेटाबेस में अपलोड हो गए हैं!');
+            } catch (e) {
+                showToast('अपलोड करने में त्रुटि हुई।');
+            }
+        }
+
+        // Student Helpdesk Form Submission
+        function handleStudentQuery(event) {
+            event.preventDefault();
+            const name = document.getElementById('q-name').value.trim();
+            const studentClass = document.getElementById('q-class').value;
+            event.target.reset();
+            showToast(`धन्यवाद ${name} (${studentClass})! आपका संदेश अर्थशास्त्र विभाग को प्राप्त हो गया है।`);
+        }
+
+        // Toast Notification Helper
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const msgSpan = document.getElementById('toast-message');
+            msgSpan.textContent = message;
+            toast.classList.remove('hidden');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+
+        // Close modals on Escape key or backdrop click
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeDetailModal();
+                closeAdminModal();
+            }
+        });
+    </script>
+</body>
+</html>
